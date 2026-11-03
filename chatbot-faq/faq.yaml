@@ -1,0 +1,130 @@
+# =====================================================================
+# SuperMayorista · Chatbot de preguntas frecuentes · DATOS DE LAS RESPUESTAS
+# =====================================================================
+# Este es el ÚNICO archivo que hay que tocar para cambiar lo que dice el bot.
+# Después de editarlo: reiniciar el servicio (o llamar a POST /v1/recargar).
+#
+# Regla de seguridad: cualquier texto que contenga [a confirmar] NO se envía
+# a un cliente real. En su lugar el bot avisa que lo atiende una persona y
+# deja la conversación marcada como pendiente.
+# Fuente: preguntas frecuentes definidas por Atención al Cliente.
+# Datos de ejemplo: el nombre del negocio, la dirección y los enlaces son ficticios.
+
+negocio: SuperMayorista
+
+respuestas:
+  sucursales: |
+    📍 Nuestra sucursal:
+    * CENTRO: Av. Ejemplo 1234
+
+  horarios: |
+    ⏰ Horarios de atención:
+    * Lunes a Sábado: 07:00 a 18:00 hs.
+    * Domingos: 07:00 a 14:00 hs.
+
+  feriados: |
+    📅 Feriados:
+    Abrimos de 07:00 a 14:00 hs.
+
+  pagos: |
+    💳 Medios de cobro:
+    * Efectivo
+    * Tarjeta de débito
+    * Tarjeta de crédito (también en cuotas)
+    * Con tarjetas adheridas: 3 cuotas sin interés
+    * Transferencia
+    * QR y Mercado Pago
+
+  ofertas: |
+    🔥 Ofertas:
+    * Todas las ofertas y novedades diarias en nuestro canal de WhatsApp: https://whatsapp.com/channel/EJEMPLO
+    * Más información en www.supermayorista.example.com
+    * Precios mayoristas llevando 3 unidades o más.
+
+  humano: |
+    🙋 Perfecto, le pasamos tu consulta a una persona del equipo. Te respondemos a la brevedad dentro del horario de atención.
+
+  bienvenida: |
+    Hola! Soy el asistente automático de SuperMayorista. Puedo ayudarte con:
+    1. Sucursales
+    2. Horarios
+    3. Si abrimos los feriados
+    4. Medios de cobro
+    5. Ofertas
+    6. Hablar con una persona
+    Escribí tu consulta o el número de la opción.
+
+  gracias: |
+    De nada! Si necesitás algo más, escribinos. 😊
+
+  # Si el cliente sigue escribiendo cosas que el bot no entiende, no se le
+  # repite el mensaje automático largo: se le manda este.
+  recibido: |
+    Recibimos tu mensaje. Una persona del equipo te responde lo antes posible.
+
+  # Lo que el bot dice si no tiene el dato confirmado para una pregunta.
+  dato_pendiente: |
+    Esa consulta te la responde una persona del equipo a la brevedad. Gracias por la paciencia!
+
+# Mensaje automático acordado con el negocio: se envía cuando el bot NO entiende
+# la consulta. {informacion_util} se reemplaza por los bloques de abajo que
+# NO tengan [a confirmar].
+respuesta_automatica: |
+  Hola! Gracias por comunicarte con SuperMayorista.
+  En este momento no podemos atenderte, pero guardamos tu mensaje para responderte lo antes posible.
+  Mientras tanto, te compartimos toda nuestra información útil:
+
+  {informacion_util}
+
+informacion_util: [sucursales, horarios, feriados, pagos, ofertas]
+
+# Opciones del menú numérico (el cliente escribe "1", "2", ...)
+# Se usa en Telegram, en la API y si WhatsApp no acepta la lista.
+menu:
+  "1": sucursales
+  "2": horarios
+  "3": feriados
+  "4": pagos
+  "5": ofertas
+  "6": humano
+
+# Menú de bienvenida en WhatsApp: un mensaje de LISTA. El cliente toca el
+# botón ("Ver opciones") y elige un tema. Límites de WhatsApp: texto hasta
+# 1024 caracteres, botón hasta 20, título de sección y de cada opción hasta
+# 24, descripción hasta 72, máximo 10 opciones (un emoji cuenta como 2).
+# Cuando el cliente elige una opción llega su título: tiene que contener una
+# de las palabras clave de su tema (las pruebas lo verifican).
+menu_lista:
+  texto: Hola! Soy el asistente automático de SuperMayorista. ¿En qué te puedo ayudar? Elegí una opción o escribí tu pregunta 👇
+  boton: Ver opciones
+  seccion: Consultas frecuentes
+  opciones:
+    - {tema: sucursales, titulo: "📍 Sucursales",     descripcion: "Dirección y cómo llegar"}
+    - {tema: horarios,   titulo: "⏰ Horarios",       descripcion: "Días y horarios de atención"}
+    - {tema: feriados,   titulo: "📅 Feriados",       descripcion: "Si abrimos los feriados"}
+    - {tema: pagos,      titulo: "💳 Medios de cobro", descripcion: "Tarjetas, transferencia, QR y cuotas"}
+    - {tema: ofertas,    titulo: "🔥 Ofertas",        descripcion: "Canal de ofertas y novedades"}
+    - {tema: humano,     titulo: "🙋 Con una persona", descripcion: "Te atiende alguien del equipo"}
+
+# Palabras que activa cada tema. Se comparan sin tildes ni mayúsculas, por
+# comienzo de palabra ("horari" reconoce horario, horarios).
+palabras_clave:
+  sucursales: [direcc, donde, ubicac, ubicad, sucursal, locales, "como llego", llegar, queda, mapa, centro]
+  horarios:   [horari, hora, abren, abris, abiert, cierran, cerras, cierra, atienden, domingo]
+  feriados:   [feriad, festiv, navidad, "ano nuevo", "1 de mayo", "25 de mayo", "9 de julio"]
+  pagos:      [pag, tarjeta, debito, credito, efectivo, transfer, qr, "mercado pago", mercadopago, medio, cobr, cuota, billetera, visa, master, "sin interes"]
+  ofertas:    [ofert, promo, descuento, rebaja, liquidac, folleto, catalogo, revista, novedad, "canal de whatsapp"]
+  humano:     [persona, humano, operador, asesor, alguien, reclamo, queja, vendedor]
+
+saludos: [hola, "buen dia", "buenos dias", "buenas tardes", "buenas noches", buenas, "que tal"]
+agradecimientos: [gracias, genial, perfecto, listo, ok, dale]
+
+# Comportamiento
+config:
+  zona_horaria: America/Argentina/Buenos_Aires
+  # Tras pedir una persona (o si alguien del equipo responde a mano desde la
+  # app de WhatsApp Business), el bot se calla con ese cliente estas horas.
+  pausa_humano_horas: 4
+  # Si el cliente vuelve a escribir después de estas horas, se le manda de
+  # nuevo la bienvenida cuando solo saluda.
+  nueva_sesion_horas: 12
