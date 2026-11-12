@@ -1,0 +1,10 @@
+services:
+  faq-bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:8090:8090"      # solo local; se publica por Cloudflare Tunnel o Nginx/Caddy
+    volumes:
+      - ./faq.yaml:/app/faq.yaml   # editar faq.yaml sin reconstruir la imagen
+      - ./datos:/app/datos         # conversaciones.db queda fuera del contenedor
